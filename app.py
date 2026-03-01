@@ -7,6 +7,11 @@ from config import Config
 app = Flask(__name__)
 app.config.from_object(Config)
 
+# Auto-initialize database on startup (crucial for ephemeral platforms like Render)
+from init_db import init_db
+with app.app_context():
+    init_db()
+
 def get_db_connection():
     if 'db' not in g:
         g.db = sqlite3.connect(app.config['DB_NAME'])

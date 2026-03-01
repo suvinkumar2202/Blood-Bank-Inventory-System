@@ -1,10 +1,5 @@
--- Admin User: admin / admin123
-INSERT INTO users (username, password_hash, role) 
-VALUES ('admin', 'scrypt:32768:8:1$hU9LzB0Y0wQ3gN5X$f8a1e2f3d4c5b6a79809182736455463728190c', 'admin');
-
--- Note: the password hash above is a dummy or just valid placeholder
--- We should re-generate it via app.py or let user create on startup if none exists.
--- But for a simple test we can actually write a small script to register user.
+-- Note: The admin user is dynamically inserted by init_db.py
+-- This script only contains extra dummy records for testing.
 
 INSERT INTO donors (name, age, gender, blood_group, phone, address, last_donation_date) VALUES 
 ('John Doe', 30, 'Male', 'O+', '1234567890', '123 Main St, City', '2023-11-01'),
