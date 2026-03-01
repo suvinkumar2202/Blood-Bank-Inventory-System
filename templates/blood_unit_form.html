@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-syringe"></i> Collect Blood Unit</h2>
+    <a href="{{ url_for('blood_units') }}" class="btn btn-secondary">Back to Inventory</a>
+</div>
+
+<div class="login-box" style="max-width: 500px; margin: 2rem auto;">
+    <form method="POST" action="{{ url_for('add_blood_unit') }}">
+        <div class="form-group">
+            <label for="donor_id">Select Donor *</label>
+            <select id="donor_id" name="donor_id" required>
+                <option value="">-- Choose Donor --</option>
+                {% for donor in donors %}
+                <option value="{{ donor.id }}">{{ donor.name }} ({{ donor.blood_group }}) - {{ donor.phone }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="collection_date">Collection Date *</label>
+            <input type="date" id="collection_date" name="collection_date" required value="{{ today }}">
+            <small style="color: #757575;">Expiry date will be calculated automatically 42 days from collection.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity_ml">Quantity (ml) *</label>
+            <input type="number" id="quantity_ml" name="quantity_ml" value="450" required min="100" max="600">
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block">Add Blood Unit</button>
+    </form>
+</div>
+{% endblock %}

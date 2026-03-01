@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-vials"></i> Blood Units Inventory</h2>
+    <a href="{{ url_for('add_blood_unit') }}" class="btn btn-success"><i class="fa-solid fa-plus"></i> Collect Blood
+        Unit</a>
+</div>
+
+<!-- Simple Filter Form -->
+<form method="GET" action="{{ url_for('blood_units') }}"
+    style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;">
+    <div>
+        <label for="bg_filter">Blood Group: </label>
+        <select name="bg_filter" id="bg_filter" onchange="this.form.submit()">
+            <option value="">All</option>
+            {% for bg in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+            <option value="{{ bg }}" {% if request.args.get('bg_filter')==bg %}selected{% endif %}>{{ bg }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label for="status_filter">Status: </label>
+        <select name="status_filter" id="status_filter" onchange="this.form.submit()">
+            <option value="">All</option>
+            <option value="Available" {% if request.args.get('status_filter')=='Available' %}selected{% endif %}>
+                Available</option>
+            <option value="Used" {% if request.args.get('status_filter')=='Used' %}selected{% endif %}>Used</option>
+            <option value="Discarded" {% if request.args.get('status_filter')=='Discarded' %}selected{% endif %}>
+                Discarded</option>
+        </select>
+    </div>
+    <a href="{{ url_for('blood_units') }}" class="btn btn-secondary" style="padding: 0.4rem 0.8rem;">Clear</a>
+</form>
+
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Unit ID</th>
+                <th>Donor Info</th>
+                <th>Blood Group</th>
+                <th>Collection Date</th>
+                <th>Expiry Date</th>
+                <th>Volume (ml)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for unit in blood_units %}
+            <tr>
+                <td>#{{ unit.id }}</td>
+                <td>{{ unit.donor_name }}</td>
+                <td><span style="font-weight: bold; font-size: 1.1rem; color: var(--primary-red);">{{ unit.blood_group
+                        }}</span></td>
+                <td>{{ unit.collection_date }}</td>
+                <td>
+                    {{ unit.expiry_date }}
+                </td>
+                <td>{{ unit.quantity_ml }}</td>
+                <td>
+                    {% if unit.status == 'Available' %}
+                    <span class="badge badge-available"><i class="fa-solid fa-check"></i> {{ unit.status }}</span>
+                    {% elif unit.status == 'Used' %}
+                    <span class="badge badge-used"><i class="fa-solid fa-bed-pulse"></i> {{ unit.status }}</span>
+                    {% else %}
+                    <span class="badge badge-discarded"><i class="fa-solid fa-ban"></i> {{ unit.status }}</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a href="{{ url_for('delete_blood_unit', unit_id=unit.id) }}" class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to delete this unit?');"><i
+                            class="fa-solid fa-trash"></i></a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">No blood units found matching criteria.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

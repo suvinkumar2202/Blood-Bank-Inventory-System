@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-hand-holding-medical"></i> Issue Blood for Request #{{ req.id }}</h2>
+    <a href="{{ url_for('requests_list') }}" class="btn btn-secondary">Cancel</a>
+</div>
+
+<div class="login-box" style="max-width: 800px; margin: 2rem auto;">
+    <div style="margin-bottom: 2rem; padding: 1rem; background: var(--light-bg); border-radius: 8px;">
+        <h3>Request Details</h3>
+        <p><strong>Patient:</strong> {{ req.patient_name }}</p>
+        <p><strong>Hospital:</strong> {{ req.hospital_name }}</p>
+        <p><strong>Blood Group Needed:</strong> <span class="badge badge-danger">{{ req.blood_group_required }}</span>
+        </p>
+        <p><strong>Units Needed:</strong> {{ req.units_required }}</p>
+        <p><strong>Already Issued:</strong> {{ issued_count }}</p>
+    </div>
+
+    {% set needed = req.units_required - issued_count %}
+
+    {% if needed > 0 %}
+    <form method="POST" action="{{ url_for('issue_blood', request_id=req.id) }}">
+        <h4>Select {{ needed }} Unit(s) to Issue</h4>
+        <p style="color: #757575; margin-bottom: 1rem;">Available units for {{ req.blood_group_required }} (Sorted by
+            earliest expiry)</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Unit ID</th>
+                        <th>Expiry Date</th>
+                        <th>Volume</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for unit in available_units %}
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="unit_ids" value="{{ unit.id }}" style="transform: scale(1.5);">
+                        </td>
+                        <td>#{{ unit.id }}</td>
+                        <td>{{ unit.expiry_date }}</td>
+                        <td>{{ unit.quantity_ml }} ml</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No available units for this blood group.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-group">
+            <label for="issue_date">Issue Date *</label>
+            <input type="date" id="issue_date" name="issue_date" required value="{{ today }}">
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block" {% if not available_units %}disabled{% endif %}>Issue
+            Selected Units</button>
+    </form>
+    {% else %}
+    <div class="alert alert-success">
+        This request has been fully fulfilled.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

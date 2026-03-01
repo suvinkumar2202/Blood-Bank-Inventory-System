@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Dashboard Overview</h2>
+    <div>
+        <a href="{{ url_for('add_blood_unit') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Collect
+            Blood</a>
+        <a href="{{ url_for('add_request') }}" class="btn btn-success"><i class="fa-solid fa-bed-pulse"></i> New
+            Request</a>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Total Donors -->
+    <div class="stat-card">
+        <i class="fa-solid fa-users stat-icon"></i>
+        <div class="stat-details">
+            <h3>Total Donors</h3>
+            <p>{{ stats.total_donors }}</p>
+        </div>
+    </div>
+
+    <!-- Total Available Units -->
+    <div class="stat-card">
+        <i class="fa-solid fa-vials stat-icon"></i>
+        <div class="stat-details">
+            <h3>Available Units (ml)</h3>
+            <p>{{ stats.total_available }}</p>
+        </div>
+    </div>
+
+    <!-- Pending Requests -->
+    <div class="stat-card" style="border-left-color: var(--warning);">
+        <i class="fa-solid fa-file-waveform stat-icon" style="color: var(--warning);"></i>
+        <div class="stat-details">
+            <h3>Pending Requests</h3>
+            <p>{{ stats.pending_requests }}</p>
+        </div>
+    </div>
+
+    <!-- Expiring Soon -->
+    <div class="stat-card" style="border-left-color: var(--primary-red);">
+        <i class="fa-solid fa-triangle-exclamation stat-icon" style="color: var(--primary-red);"></i>
+        <div class="stat-details">
+            <h3>Expiring in 7 Days</h3>
+            <p>{{ stats.expiring_soon }}</p>
+        </div>
+    </div>
+</div>
+
+<h3>Inventory by Blood Group</h3>
+<div class="blood-groups-grid">
+    {% for bg, count in stats.blood_groups.items() %}
+    <div class="bg-card">
+        <div class="bg-type">{{ bg }}</div>
+        <div class="bg-count">{{ count }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+    <!-- Recent Donors List -->
+    <div>
+        <h3>Recently Added Donors</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Blood Group</th>
+                        <th>Reg. Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donor in recent_donors %}
+                    <tr>
+                        <td>{{ donor.name }}</td>
+                        <td><span class="badge badge-used">{{ donor.blood_group }}</span></td>
+                        <td>{{ donor.last_donation_date }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No recent donors</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Requests List -->
+    <div>
+        <h3>Recent Blood Requests</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Group Needed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in recent_requests %}
+                    <tr>
+                        <td>{{ req.patient_name }}</td>
+                        <td>{{ req.blood_group_required }} ({{ req.units_required }}U)</td>
+                        <td>
+                            {% if req.status == 'Pending' %}
+                            <span class="badge badge-pending">{{ req.status }}</span>
+                            {% elif req.status == 'Approved' %}
+                            <span class="badge badge-success">{{ req.status }}</span>
+                            {% else %}
+                            <span class="badge badge-danger">{{ req.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No recent requests</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

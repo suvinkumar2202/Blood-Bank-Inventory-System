@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-file-invoice"></i> Reports Board</h2>
+</div>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+    <!-- Daily Collection -->
+    <div>
+        <h3>Daily Blood Collection</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Units Collected</th>
+                        <th>Volume (ml)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in daily %}
+                    <tr>
+                        <td>{{ row.collection_date }}</td>
+                        <td>{{ row.total }}</td>
+                        <td>{{ row.volume }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No records</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Monthly Donations -->
+    <div>
+        <h3>Monthly Donations</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Donations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in monthly %}
+                    <tr>
+                        <td>{{ row.month }}</td>
+                        <td>{{ row.total }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">No records</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+    <!-- Stock Summary -->
+    <div>
+        <h3>Blood Stock Summary</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Blood Group</th>
+                        <th>Available Units</th>
+                        <th>Available Volume (ml)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in stock %}
+                    <tr>
+                        <td><span style="font-weight:bold; color: var(--primary-red);">{{ row.blood_group }}</span></td>
+                        <td>{{ row.units }}</td>
+                        <td>{{ row.volume }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No stock available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Expired/Discarded -->
+    <div>
+        <h3>Discarded Units</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Unit ID</th>
+                        <th>Blood Group</th>
+                        <th>Expiry Date</th>
+                        <th>Donor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in discarded %}
+                    <tr>
+                        <td>#{{ row.id }}</td>
+                        <td>{{ row.blood_group }}</td>
+                        <td><span class="badge badge-discarded">{{ row.expiry_date }}</span></td>
+                        <td>{{ row.donor_name }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No discarded units.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-file-invoice"></i> Issued Blood Log</h2>
+</div>
+
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Issue ID</th>
+                <th>Request ID (Patient)</th>
+                <th>Blood Unit ID</th>
+                <th>Blood Group</th>
+                <th>Issue Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>#{{ issue.id }}</td>
+                <td>#{{ issue.request_id }} ({{ issue.patient_name }})</td>
+                <td>#{{ issue.blood_unit_id }}</td>
+                <td><span style="font-weight: bold; color: var(--primary-red);">{{ issue.blood_group }}</span></td>
+                <td>{{ issue.issue_date }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No blood has been issued yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

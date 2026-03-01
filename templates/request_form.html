@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-notes-medical"></i> New Patient Request</h2>
+    <a href="{{ url_for('requests_list') }}" class="btn btn-secondary">Back to Requests</a>
+</div>
+
+<div class="login-box" style="max-width: 500px; margin: 2rem auto;">
+    <form method="POST" action="{{ url_for('add_request') }}">
+        <div class="form-group">
+            <label for="patient_name">Patient Name *</label>
+            <input type="text" id="patient_name" name="patient_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="hospital_name">Hospital Name *</label>
+            <input type="text" id="hospital_name" name="hospital_name" required>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <div class="form-group" style="flex: 1;">
+                <label for="blood_group_required">Blood Group *</label>
+                <select id="blood_group_required" name="blood_group_required" required>
+                    <option value="">-- Select --</option>
+                    {% for bg in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                    <option value="{{ bg }}">{{ bg }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="units_required">Units Required *</label>
+                <input type="number" id="units_required" name="units_required" value="1" required min="1" max="10">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="request_date">Request Date *</label>
+            <input type="date" id="request_date" name="request_date" required value="{{ today }}">
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block">Submit Request</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,299 @@
+:root {
+    --primary-red: #d32f2f;
+    --hover-red: #b71c1c;
+    --light-bg: #f5f7fa;
+    --dark-text: #333333;
+    --white: #ffffff;
+    --border-color: #e0e0e0;
+    --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --success: #2e7d32;
+    --warning: #f57c00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar .brand a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.navbar .brand a i {
+    margin-right: 10px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem;
+    transition: background 0.3s;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    background-color: var(--hover-red);
+    border-radius: 4px;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Flash Messages */
+.flash-container {
+    margin-bottom: 1rem;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.alert-success { background-color: #e8f5e9; color: var(--success); border: 1px solid var(--success); }
+.alert-danger { background-color: #ffebee; color: var(--primary-red); border: 1px solid var(--primary-red); }
+.alert-warning { background-color: #fff3e0; color: var(--warning); border: 1px solid var(--warning); }
+.alert-info { background-color: #e3f2fd; color: #1565c0; border: 1px solid #1565c0; }
+
+/* Login Box */
+.login-box {
+    max-width: 400px;
+    margin: 5rem auto;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--primary-red);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-red);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--hover-red);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-secondary {
+    background-color: #757575;
+}
+.btn-secondary:hover {
+    background-color: #616161;
+}
+.btn-success { background-color: var(--success); }
+.btn-success:hover { background-color: #1b5e20; }
+.btn-danger { background-color: var(--primary-red); }
+.btn-warning { background-color: var(--warning); }
+
+/* Data Tables */
+.table-responsive {
+    overflow-x: auto;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #fafafa;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 12px;
+}
+.badge-available { background-color: #e8f5e9; color: var(--success); }
+.badge-used { background-color: #e3f2fd; color: #1565c0; }
+.badge-discarded { background-color: #ffebee; color: var(--primary-red); }
+.badge-pending { background-color: #fff3e0; color: var(--warning); }
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.actions .btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    border-left: 4px solid var(--primary-red);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    color: var(--primary-red);
+    margin-right: 1.5rem;
+}
+
+.stat-details h3 {
+    font-size: 1rem;
+    color: #757575;
+    margin-bottom: 0.25rem;
+}
+
+.stat-details p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--dark-text);
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Blood Group Badges Grid */
+.blood-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.bg-card {
+    background: var(--white);
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+.bg-card .bg-type {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--primary-red);
+}
+.bg-card .bg-count {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+}

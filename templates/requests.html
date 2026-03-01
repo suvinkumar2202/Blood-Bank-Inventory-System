@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="fa-solid fa-bed-pulse"></i> Patient Requests</h2>
+    <a href="{{ url_for('add_request') }}" class="btn btn-success"><i class="fa-solid fa-plus"></i> New Request</a>
+</div>
+
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Patient Name</th>
+                <th>Hospital Name</th>
+                <th>Blood Group</th>
+                <th>Units Required</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>#{{ req.id }}</td>
+                <td>{{ req.patient_name }}</td>
+                <td>{{ req.hospital_name }}</td>
+                <td><span style="font-weight: bold; color: var(--primary-red);">{{ req.blood_group_required }}</span>
+                </td>
+                <td>{{ req.units_required }}</td>
+                <td>{{ req.request_date }}</td>
+                <td>
+                    {% if req.status == 'Pending' %}
+                    <span class="badge badge-pending">{{ req.status }}</span>
+                    {% elif req.status == 'Approved' %}
+                    <span class="badge badge-available">{{ req.status }}</span>
+                    {% else %}
+                    <span class="badge badge-discarded">{{ req.status }}</span>
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    {% if req.status == 'Pending' %}
+                    <form method="POST" action="{{ url_for('update_request', request_id=req.id) }}"
+                        style="display:inline;">
+                        <input type="hidden" name="action" value="Approve">
+                        <button type="submit" class="btn btn-success" title="Approve"><i
+                                class="fa-solid fa-check"></i></button>
+                    </form>
+                    <form method="POST" action="{{ url_for('update_request', request_id=req.id) }}"
+                        style="display:inline;" onsubmit="return confirm('Reject this request?');">
+                        <input type="hidden" name="action" value="Reject">
+                        <button type="submit" class="btn btn-danger" title="Reject"><i
+                                class="fa-solid fa-times"></i></button>
+                    </form>
+                    {% elif req.status == 'Approved' %}
+                    <a href="{{ url_for('issue_blood', request_id=req.id) }}" class="btn btn-primary"
+                        title="Issue Blood"><i class="fa-solid fa-hand-holding-medical"></i> Issue</a>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">No patient requests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
