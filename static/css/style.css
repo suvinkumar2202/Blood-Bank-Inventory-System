@@ -5,7 +5,7 @@
     --dark-text: #333333;
     --white: #ffffff;
     --border-color: #e0e0e0;
-    --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --success: #2e7d32;
     --warning: #f57c00;
 }
@@ -31,7 +31,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .navbar .brand a {
@@ -61,7 +61,8 @@ body {
     transition: background 0.3s;
 }
 
-.nav-links li a:hover, .nav-links li a.active {
+.nav-links li a:hover,
+.nav-links li a.active {
     background-color: var(--hover-red);
     border-radius: 4px;
 }
@@ -84,10 +85,29 @@ body {
     margin-bottom: 1rem;
 }
 
-.alert-success { background-color: #e8f5e9; color: var(--success); border: 1px solid var(--success); }
-.alert-danger { background-color: #ffebee; color: var(--primary-red); border: 1px solid var(--primary-red); }
-.alert-warning { background-color: #fff3e0; color: var(--warning); border: 1px solid var(--warning); }
-.alert-info { background-color: #e3f2fd; color: #1565c0; border: 1px solid #1565c0; }
+.alert-success {
+    background-color: #e8f5e9;
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+.alert-danger {
+    background-color: #ffebee;
+    color: var(--primary-red);
+    border: 1px solid var(--primary-red);
+}
+
+.alert-warning {
+    background-color: #fff3e0;
+    color: var(--warning);
+    border: 1px solid var(--warning);
+}
+
+.alert-info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #1565c0;
+}
 
 /* Login Box */
 .login-box {
@@ -115,7 +135,9 @@ body {
     font-weight: 500;
 }
 
-.form-group input, .form-group select, .form-group textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid var(--border-color);
@@ -153,13 +175,26 @@ body {
 .btn-secondary {
     background-color: #757575;
 }
+
 .btn-secondary:hover {
     background-color: #616161;
 }
-.btn-success { background-color: var(--success); }
-.btn-success:hover { background-color: #1b5e20; }
-.btn-danger { background-color: var(--primary-red); }
-.btn-warning { background-color: var(--warning); }
+
+.btn-success {
+    background-color: var(--success);
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+}
+
+.btn-danger {
+    background-color: var(--primary-red);
+}
+
+.btn-warning {
+    background-color: var(--warning);
+}
 
 /* Data Tables */
 .table-responsive {
@@ -175,7 +210,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 1rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
@@ -198,16 +234,33 @@ tbody tr:hover {
     font-weight: 600;
     border-radius: 12px;
 }
-.badge-available { background-color: #e8f5e9; color: var(--success); }
-.badge-used { background-color: #e3f2fd; color: #1565c0; }
-.badge-discarded { background-color: #ffebee; color: var(--primary-red); }
-.badge-pending { background-color: #fff3e0; color: var(--warning); }
+
+.badge-available {
+    background-color: #e8f5e9;
+    color: var(--success);
+}
+
+.badge-used {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.badge-discarded {
+    background-color: #ffebee;
+    color: var(--primary-red);
+}
+
+.badge-pending {
+    background-color: #fff3e0;
+    color: var(--warning);
+}
 
 /* Actions */
 .actions {
     display: flex;
     gap: 0.5rem;
 }
+
 .actions .btn {
     padding: 0.4rem 0.8rem;
     font-size: 0.9rem;
@@ -272,11 +325,13 @@ tbody tr:hover {
     border-radius: 8px;
     box-shadow: var(--card-shadow);
 }
+
 .bg-card .bg-type {
     font-weight: bold;
     font-size: 1.2rem;
     color: var(--primary-red);
 }
+
 .bg-card .bg-count {
     font-size: 1.5rem;
 }
@@ -287,13 +342,34 @@ tbody tr:hover {
         text-align: center;
         gap: 1rem;
     }
+
     .nav-links {
         flex-wrap: wrap;
         justify-content: center;
     }
+
     .page-header {
         flex-direction: column;
         gap: 1rem;
         align-items: flex-start;
+    }
+
+    /* Mobile Dashboard Overrides */
+    .dashboard-grid[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .blood-groups-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .actions .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .blood-groups-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
